@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SAMBAL &amp; SMOKE — Contemporary Malaysian Fire Kitchen</title>
+    <link rel="icon" type="image/svg+xml" href="public/muah-chee-1.webp">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap"
+        rel="stylesheet" />
+        <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="grain"></div>
+    <div class="scroll-progress" aria-hidden="true">
+        <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+    </div>
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-ring" id="cursorRing"></div>
+
+    <!-- PRELOADER -->
+    <div class="preloader">
+        <div class="preloader-top">Sambal &amp; Smoke • Kuala Lumpur</div>
+        <div class="preloader-center">
+            <span class="preloader-kicker">Contemporary Malaysian Fire Kitchen</span>
+            <div class="preloader-line-track">
+                <div class="preloader-line-fill" id="preloaderLine"></div>
+            </div>
+        </div>
+        <div class="preloader-count" id="counter">0%</div>
+    </div>
+
+    <!-- TOP NAVBAR (Screenshot 2 Style) -->
+    <nav class="navbar">
+        <a href="#menu" class="nav-link">Menu</a>
+        <a href="#pantry" class="nav-link">Spice &amp; Tea</a>
+        <a href="#top" class="nav-hashtag">#CharcoalAndSantan</a>
+        <a href="#story" class="nav-link">Heritage</a>
+        <a href="#visit" class="nav-link" style="text-align: right; padding-right: 4.5rem;">Visit &amp; Hours</a>
+    </nav>
+
+    <!-- TILTED STICKY-NOTE MENU -->
+    <div class="menu-btn-floating-wrap">
+        <button class="menu-toggle-btn magnetic" id="menuToggleBtn">Menu</button>
+    </div>
+
+    <aside class="sticky-nav-card" id="stickyNavCard">
+        <ul>
+            <li><a href="#top" class="sticky-link">Top</a></li>
+            <li><a href="#menu" class="sticky-link">9-Course Menu</a></li>
+            <li><a href="#pantry" class="sticky-link">Spice &amp; Tea</a></li>
+            <li><a href="#story" class="sticky-link">Heritage</a></li>
+            <li><a href="#anatomy" class="sticky-link">Anatomy</a></li>
+            <li><a href="#visit" class="sticky-link">Hours &amp; Location</a></li>
+            <li><button type="button" class="open-drawer sticky-link">Book Table</button></li>
+        </ul>
+    </aside>
+
+    <!-- 1. BAR-TOPAS STYLE POSTER HERO BANNER WITH GRAVITY FOOD DROPS -->
+    <section class="hero-main" id="top">
+        <!-- Giant Faint Cursive Watermark + Fire Embers Canvas -->
+        <div class="hero-script-watermark" aria-hidden="true">
+            <span>Sambal &amp; <small>Smoke</small></span>
+        </div>
+        <canvas class="hero-ember-canvas" id="heroEmberCanvas" aria-hidden="true"></canvas>
+
+        <!-- Top Poster Header Row -->
+        <header class="hero-poster-top reveal-up">
+            <a href="#top" class="hero-oval-logo" aria-label="Sambal and Smoke Home">
+                <span class="oval-logo-main">SAMBAL</span>
+                <!-- <span class="oval-logo-sub">KL • EST 1890</span> -->
+            </a>
+
+            <div class="hero-top-center">
+                <!-- <div class="hud-pill">
+                    <span class="ember-dot"></span>
+                    <span>OPEN TODAY FROM 5:30 PM</span>
+                </div> -->
+                <!-- <div class="hero-top-kicker">
+                    <span>FIRE KITCHEN</span>
+                    <span class="kicker-gold">BY JALAN PETALING</span>
+                    <span>KUALA LUMPUR</span>
+                </div> -->
+            </div>
+
+            <div class="hero-top-actions">
+                <button type="button" class="hero-book-pill open-drawer magnetic">BOOK A TABLE ↗</button>
+            </div>
+        </header>
+
+        <!-- Center Poster Stage: Giant Tilted Letters + Floating Dish + Overlapping Food Drops -->
+        <div class="hero-poster-stage">
+            <!-- Rotating Circular Seal Behind Right Letter -->
+            <div class="hero-seal-stamp" aria-hidden="true">
+                <svg class="hero-orbit-ring" viewBox="0 0 240 240">
+                    <defs>
+                        <path id="heroOrbitPath" d="M 120, 120 m -92, 0 a 92,92 0 1,1 184,0 a 92,92 0 1,1 -184,0" />
+                    </defs>
+                    <text>
+                        <textPath href="#heroOrbitPath" startOffset="0%">
+                            FIRE KITCHEN • JOM MAKAN! • KUALA LUMPUR • PORK-FREE •
+                        </textPath>
+                    </text>
+                </svg>
+                <span class="seal-center-icon">🔥</span>
+            </div>
+
+            <!-- Giant Tilted Individual Block Letters -->
+            <h1 class="hero-giant-word" aria-label="SAMBAL">
+                <span class="hero-letter letter-1" data-rot="-7">S</span>
+                <span class="hero-letter letter-2 has-macron" data-rot="2">A</span>
+                <span class="hero-letter letter-3" data-rot="-3">M</span>
+                <span class="hero-letter letter-4" data-rot="4">B</span>
+                <span class="hero-letter letter-5" data-rot="-5">A</span>
+                <span class="hero-letter letter-6" data-rot="6">L</span>
+            </h1>
+
+            <!-- Floating Centerpiece Dish Overlapping Giant Letters -->
+            <div class="hero-centerpiece-wrap">
+                <div class="hero-center-badge" id="heroBadge" title="Click to drop fresh spices">
+                    <!-- Toothpick Flag -->
+                    <div class="hero-dish-flag" aria-hidden="true">
+                        <span class="flag-stick"></span>
+                        <span class="flag-banner">SAMBAL</span>
+                    </div>
+
+                    <img id="heroRecipeImg" class="hero-recipe-img"
+                        src="public/nasi-lemak.jpg"
+                        alt="Signature Malaysian Recipe" />
+                    <span class="hero-plate-badge" id="heroPlateName">Nasi Lemak Ayam Berempah</span>
+                </div>
+                <div class="hero-dish-shadow" aria-hidden="true"></div>
+            </div>
+
+            <!-- Overlapping Gravity Food & Ingredient Drops -->
+            <div class="hero-food-drops" id="heroFoodDrops" aria-hidden="true">
+                <!-- Real Malaysian Food Medallions -->
+                <div class="food-drop food-drop-1" data-depth="0.5" data-drop-rot="-16">
+                    <img src="public/satay-kajang.jpg" alt="" />
+                </div>
+                <div class="food-drop food-drop-2" data-depth="0.7" data-drop-rot="14">
+                    <img src="public/muah-chee-1.webp" alt="" />
+                </div>
+                <div class="food-drop food-drop-3" data-depth="0.6" data-drop-rot="-12">
+                    <img src="public/roti-canai.jpg" alt="" />
+                </div>
+
+                <!-- Crisp Illustrated Ingredient Cutouts Overlapping Letters (like olives, chili, prawns, onion, lime) -->
+                <!-- Green & Red Cili Padi -->
+                <div class="food-cutout cutout-chili-red" data-depth="0.85" data-drop-rot="-28">
+                    <svg viewBox="0 0 80 80" width="68" height="68">
+                        <path d="M58 14 C64 26, 56 54, 24 68 C18 70, 14 66, 20 60 C40 46, 48 28, 46 16 Z" fill="#e62e2d" stroke="#8c1111" stroke-width="2"/>
+                        <path d="M46 16 C48 10, 56 8, 60 14" fill="none" stroke="#3c7a2f" stroke-width="4" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div class="food-cutout cutout-chili-green" data-depth="0.75" data-drop-rot="24">
+                    <svg viewBox="0 0 80 80" width="64" height="64">
+                        <path d="M22 18 C36 16, 58 34, 62 62 C62 68, 56 68, 52 60 C44 40, 32 30, 20 26 Z" fill="#4f9d2d" stroke="#265414" stroke-width="2"/>
+                        <path d="M20 26 C14 24, 12 18, 18 16" fill="none" stroke="#2d6319" stroke-width="4" stroke-linecap="round"/>
+                    </svg>
+                </div>
+
+                <!-- Tiger Prawn -->
+                <div class="food-cutout cutout-prawn-1" data-depth="0.9" data-drop-rot="18">
+                    <svg viewBox="0 0 90 90" width="76" height="76">
+                        <path d="M62 20 C76 32, 74 58, 52 68 C40 73, 28 68, 26 58 C24 49, 34 45, 42 50 C52 56, 58 46, 52 34 C48 26, 54 16, 62 20 Z" fill="#ff7d5c" stroke="#c93e1e" stroke-width="2.5"/>
+                        <path d="M46 28 L58 34 M50 42 L64 44 M46 54 L58 60" stroke="#ffd8c7" stroke-width="2.5" stroke-linecap="round"/>
+                        <path d="M26 58 L14 66 M26 58 L18 72" stroke="#e65332" stroke-width="3" stroke-linecap="round"/>
+                    </svg>
+                </div>
+
+                <!-- Calamansi Lime Wedge -->
+                <div class="food-cutout cutout-lime-1" data-depth="0.65" data-drop-rot="-20">
+                    <svg viewBox="0 0 90 90" width="70" height="70">
+                        <path d="M12 46 A34 34 0 0 0 78 46 Z" fill="#f7d64a" stroke="#4d8c2a" stroke-width="5"/>
+                        <path d="M20 46 L70 46 M45 46 L30 68 M45 46 L60 68 M45 46 L45 73" stroke="#fff7cc" stroke-width="2.5"/>
+                    </svg>
+                </div>
+
+                <!-- Purple Shallot Ring -->
+                <div class="food-cutout cutout-onion" data-depth="0.8" data-drop-rot="15">
+                    <svg viewBox="0 0 80 80" width="64" height="64">
+                        <ellipse cx="40" cy="40" rx="22" ry="30" fill="none" stroke="#632652" stroke-width="8"/>
+                        <ellipse cx="40" cy="40" rx="22" ry="30" fill="none" stroke="#f0d9eb" stroke-width="3"/>
+                    </svg>
+                </div>
+
+                <!-- Crispy Golden Peanuts / Star Anise -->
+                <div class="food-cutout cutout-anise" data-depth="0.55" data-drop-rot="35">
+                    <svg viewBox="0 0 70 70" width="52" height="52">
+                        <path d="M35 8 L41 25 L59 19 L46 33 L62 45 L43 45 L45 63 L33 49 L18 60 L25 42 L8 37 L25 29 L17 13 L32 24 Z" fill="#5c2810" stroke="#e6a83a" stroke-width="2"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Poster Typography + Dish Switcher + Scroll Cue -->
+        <div class="hero-poster-bottom reveal-up">
+            <div class="hero-poster-bl">
+                <p class="poster-bl-copy">
+                    DISCOVER THE<br />
+                    NEW MALAYSIAN<br />
+                    FIRE KITCHEN<br />
+                    OF KUALA LUMPUR.
+                </p>
+                <p class="hero-center-caption" id="heroCaption">
+                    Malaysia's national treasure: pandan santan rice, 6-hour sambal tumis &amp; crispy ayam berempah.
+                </p>
+            </div>
+
+            <div class="hero-poster-center-cue">
+                <button class="discover-scroll-btn magnetic" id="discoverBtn">
+                    <span>SCROLL</span>
+                    <span class="scroll-dot-cue">•</span>
+                </button>
+                <div class="hero-dish-switcher" role="group" aria-label="Featured dishes">
+                    <button type="button" class="hero-dish-pill active"
+                        data-dish-name="Nasi Lemak Ayam Berempah"
+                        data-dish-caption="Malaysia's national treasure: pandan santan rice, 6-hour sambal tumis &amp; crispy ayam berempah."
+                        data-dish-img="public/nasi-lemak.jpg">
+                        Nasi Lemak
+                    </button>
+                    <button type="button" class="hero-dish-pill"
+                        data-dish-name="Wagyu Rendang"
+                        data-dish-caption="8-hour caramelized A5 Miyazaki Wagyu with toasted kerisik &amp; smoky sambal tumis."
+                        data-dish-img="https://images.unsplash.com/photo-1626804475297-41608ea09aeb?auto=format&fit=crop&w=900&q=80">
+                        Rendang
+                    </button>
+                    <button type="button" class="hero-dish-pill"
+                        data-dish-name="Charcoal Satay Kajang"
+                        data-dish-caption="Flame-charred turmeric skewers basted with lemongrass oil &amp; warm chunky peanut kuah."
+                        data-dish-img="public/satay-kajang.jpg">
+                        Satay
+                    </button>
+                    <button type="button" class="hero-dish-pill"
+                        data-dish-name="Roti Canai &amp; Kari"
+                        data-dish-caption="36-layer flaky ghee flatbread with bubbling claypot red snapper head curry."
+                        data-dish-img="public/roti-canai.jpg">
+                        Roti &amp; Kari
+                    </button>
+                </div>
+            </div>
+
+            <div class="hero-poster-br">
+                <span class="poster-br-gold">JOM MAKAN!</span>
+                <span class="poster-br-sub">TUE–SUN FROM 5:30 PM</span>
+                <button type="button" class="hero-spice-btn magnetic" id="dropSpiceBtn">Drop Spices 🌶️</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- KINETIC MARQUEE RIBBON -->
+    <div class="marquee-strip" aria-hidden="true">
+        <div class="marquee-track" id="marqueeTrack">
+            <span>MANGROVE CHARCOAL</span>
+            <span class="marquee-dot">✦</span>
+            <span>BATU LESUNG SPICES</span>
+            <span class="marquee-dot">✦</span>
+            <span>FRESH SANTAN</span>
+            <span class="marquee-dot">✦</span>
+            <span>KUALA LUMPUR</span>
+            <span class="marquee-dot">✦</span>
+            <span>WOOD-FIRED HERITAGE</span>
+            <span class="marquee-dot">✦</span>
+            <span>MANGROVE CHARCOAL</span>
+            <span class="marquee-dot">✦</span>
+            <span>BATU LESUNG SPICES</span>
+            <span class="marquee-dot">✦</span>
+            <span>FRESH SANTAN</span>
+            <span class="marquee-dot">✦</span>
+            <span>KUALA LUMPUR</span>
+            <span class="marquee-dot">✦</span>
+            <span>WOOD-FIRED HERITAGE</span>
+            <span class="marquee-dot">✦</span>
+        </div>
+    </div>
+
+    <!-- 2. BAR-TOPAS STYLE TILTED NUMBERED MENU SECTION (Screenshot 1 Layout) -->
+    <section class="topas-menu-section" id="menu">
+        <div class="topas-bg-block-1"></div>
+        <div class="topas-bg-block-2"></div>
+
+        <div class="topas-header">
+            <div>
+                <p class="topas-kicker">LA CUISINE MALAYSIENNE AU FEU DE BOIS</p>
+                <h2 class="topas-headline">
+                    <span class="line-mask"><span class="topas-head-line">MUCHO</span></span>
+                    <span class="line-mask"><span class="topas-head-line">DELICIOUS.</span></span>
+                </h2>
+            </div>
+            <div class="topas-meta-right">
+                <span class="topas-course-counter" id="courseCounter">01 / 09</span>
+                <div class="menu-progress-track" aria-hidden="true">
+                    <div class="menu-progress-fill" id="menuProgressBar"></div>
+                </div>
+                <span class="topas-scroll-hint">Scroll sideways • Click card for details →</span>
+            </div>
+        </div>
+
+        <div class="topas-track" id="horizontalTrack">
+            <!-- Card 01 -->
+            <article class="topas-card" data-cursor="DETAILS" data-title="Nasi Lemak Berempah"
+                data-origin="Course 01 • Kuala Lumpur National Dish" data-price="RM 58"
+                data-spice="🌶️🌶️ Medium Heat • Sambal Tumis"
+                data-dietary="100% Pork-Free • Halal Sourced • Contains Peanuts"
+                data-img="public/nasi-lemak.jpg"
+                data-desc="Steamed heirloom Bario rice infused with fresh Santan and knotted pandan leaf, paired with crispy spiced kampung chicken, 6-hour caramelized sambal tumis, crunchy ikan bilis, and a jammy telur kampung on scorched banana leaf."
+                data-ingredients="Pandan Coconut Rice, Ayam Goreng Berempah, House Sambal Tumis, Crispy Ikan Bilis, Roasted Peanuts"
+                data-pairing="Pulled Cameron Teh Tarik or Calamansi Asam Boi Fizz">
+                <span class="topas-number">01</span>
+                <div class="topas-card-inner">
+                    <img src="public/nasi-lemak.jpg" alt="Nasi Lemak Ayam Berempah" />
+                    <div class="topas-card-overlay">
+                        <h3 class="topas-dish-title">NASI LEMAK</h3>
+                        <span class="topas-dish-price">RM 58 • KUALA LUMPUR</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Card 02 -->
+            <article class="topas-card" data-cursor="DETAILS" data-title="Wagyu Rendang"
+                data-origin="Course 02 • Kelantan Heritage" data-price="RM 118"
+                data-spice="🌶️🌶️🌶️ Rich Spiced • Slow Braise"
+                data-dietary="100% Pork-Free • Halal Sourced • Gluten-Free"
+                data-img="https://images.unsplash.com/photo-1626804475297-41608ea09aeb?auto=format&fit=crop&w=900&q=80"
+                data-desc="A5 Miyazaki Wagyu braised for 8 hours in freshly pressed coconut milk, house-toasted kerisik, kaffir lime leaf, and galangal over mangrove charcoal."
+                data-ingredients="A5 Wagyu Short Rib, Toasted Kerisik, Pandan Nasi Lemak, Heirloom Sambal Tumis"
+                data-pairing="Aged Pu-erh Smoked Infusion or Spiced Tamarind Spritz">
+                <span class="topas-number">02</span>
+                <div class="topas-card-inner">
+                    <img src="https://images.unsplash.com/photo-1626804475297-41608ea09aeb?auto=format&fit=crop&w=800&q=80"
+                        alt="Wagyu Rendang" />
+                    <div class="topas-card-overlay">
+                        <h3 class="topas-dish-title">WAGYU RENDANG</h3>
+                        <span class="topas-dish-price">RM 118 • KELANTAN</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Card 03 -->
+            <article class="topas-card" data-cursor="DETAILS" data-title="Charcoal Satay Kajang"
+                data-origin="Course 03 • Kajang, Selangor" data-price="RM 64"
+                data-spice="🌶️ Mild Warmth • Smoky Peanut Kuah"
+                data-dietary="100% Pork-Free • Halal Sourced • Contains Peanuts"
+                data-img="public/satay-kajang.jpg"
+                data-desc="Hand-skewered grain-fed beef &amp; free-range chicken marinated in turmeric, coriander, and lemongrass, fanned over glowing mangrove charcoal and served with thick roasted peanut kuah, ketupat, and crisp cucumber."
+                data-ingredients="Turmeric Beef &amp; Chicken Skewers, Chunky Peanut Kuah, Woven Ketupat, Red Shallots"
+                data-pairing="Sirap Bandung Rose Soda or Chilled Sugarcane Lime">
+                <span class="topas-number">03</span>
+                <div class="topas-card-inner">
+                    <img src="public/satay-kajang.jpg" alt="Charcoal Satay Kajang" />
+                    <div class="topas-card-overlay">
+                        <h3 class="topas-dish-title">SATAY KAJANG</h3>
+                        <span class="topas-dish-price">RM 64 • SELANGOR</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Card 04 -->
+            <article class="topas-card" data-cursor="DETAILS" data-title="Asam Laksa"
+                data-origin="Course 04 • George Town, Penang" data-price="RM 68"
+                data-spice="🌶️🌶️ Tangy &amp; Bright • Asam"
+                data-dietary="100% Pork-Free • Halal Sourced • Contains Fish &amp; Belacan"
+                data-img="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=900&q=80"
+                data-desc="Clarified wild-caught Penang mackerel broth infused with tamarind peel, bunga kantan (torch ginger flower), and Vietnamese mint poured tableside."
+                data-ingredients="Wild Mackerel, Bunga Kantan, Asam Gelugor, Hand-pulled Rice Noodles, Haeko Glaze"
+                data-pairing="Chilled Calamansi &amp; Lemongrass Tonic">
+                <span class="topas-number">04</span>
+                <div class="topas-card-inner">
+                    <img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=800&q=80"
+                        alt="Asam Laksa" />
+                    <div class="topas-card-overlay">
+                        <h3 class="topas-dish-title">ASAM LAKSA</h3>
+                        <span class="topas-dish-price">RM 68 • PENANG</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Card 05 -->
+            <article class="topas-card" data-cursor="DETAILS" data-title="Roti Canai &amp; Kari Ikan"
+                data-origin="Course 05 • Mamak Heritage" data-price="RM 54"
+                data-spice="🌶️🌶️ Aromatic Curry • Fenugreek"
+                data-dietary="100% Pork-Free • Halal Sourced • Contains Gluten &amp; Fish"
+                data-img="public/roti-canai.jpg"
+                data-desc="Crisp, hand-flipped 36-layer ghee flatbread blistered on cast iron, paired with bubbling claypot red snapper head curry simmered with tamarind, okra, tomato, and fried curry leaves."
+                data-ingredients="Artisan Ghee Roti Canai, Claypot Red Snapper Curry, Okra, Daun Kari, Coconut Cream"
+                data-pairing="Ipoh Charcoal Kopi Kaw or Teh Tarik Halia">
+                <span class="topas-number">05</span>
+                <div class="topas-card-inner">
+                    <img src="public/roti-canai.jpg" alt="Roti Canai and Kari Kepala Ikan" />
+                    <div class="topas-card-overlay">
+                        <h3 class="topas-dish-title">ROTI &amp; KARI</h3>
+                        <span class="topas-dish-price">RM 54 • MAMAK CRAFT</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Card 06 -->
+            <article class="topas-card" data-cursor="DETAILS" data-title="Char Kway Teow"
+                data-origin="Course 06 • Ipoh Old Town" data-price="RM 84"
+                data-spice="🌶️🌶️🌶️ Wok Hei Char • Chili Paste"
+                data-dietary="100% Pork-Free • Halal Sourced • Shellfish"
+                data-img="https://images.unsplash.com/photo-1555126634-323283e090fa?auto=format&fit=crop&w=900&q=80"
+                data-desc="Wok-kissed flat rice noodles seared at 400°C for intense wok hei, crowned with 14-day dry-aged smoked duck breast and Sabah tiger prawns."
+                data-ingredients="Dry-Aged Duck Breast, Sabah Tiger Prawns, Ipoh Flat Noodles, First-Draw Soy"
+                data-pairing="Roasted Oolong &amp; Ginger Elixir">
+                <span class="topas-number">06</span>
+                <div class="topas-card-inner">
+                    <img src="https://images.unsplash.com/photo-1555126634-323283e090fa?auto=format&fit=crop&w=800&q=80"
+                        alt="Char Kway Teow" />
+                    <div class="topas-card-overlay">
+                        <h3 class="topas-dish-title">DUCK KWAY TEOW</h3>
+                        <span class="topas-dish-price">RM 84 • IPOH</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Card 07 -->
+            <article class="topas-card" data-cursor="DETAILS" data-title="Sarawak Lamb"
+                data-origin="Course 07 • Kuching, Sarawak" data-price="RM 135"
+                data-spice="🌶️🌶️🌶️ Fiery Black Pepper"
+                data-dietary="100% Pork-Free • Halal Sourced • Gluten-Free"
+                data-img="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=80"
+                data-desc="Wood-fired lamb rack crusted in coarsely cracked single-estate Sarawak black peppercorns, served with charred wild ulam raja and smoked eggplant."
+                data-ingredients="Lamb Rack, Kuching Black Peppercorns, Tamarind Jus, Wild Ulam Raja"
+                data-pairing="Spiced Hibiscus &amp; Clove Reduction">
+                <span class="topas-number">07</span>
+                <div class="topas-card-inner">
+                    <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80"
+                        alt="Sarawak Pepper Lamb" />
+                    <div class="topas-card-overlay">
+                        <h3 class="topas-dish-title">SARAWAK LAMB</h3>
+                        <span class="topas-dish-price">RM 135 • KUCHING</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Card 08 -->
+            <article class="topas-card" data-cursor="DETAILS" data-title="Black Sesame Muah Chee"
+                data-origin="Course 08 • Penang Night Market Kuih" data-price="RM 36"
+                data-spice="Sweet &amp; Nutty • Zero Heat"
+                data-dietary="100% Pork-Free • Vegetarian • Contains Peanuts &amp; Sesame"
+                data-img="public/muah-chee-1.webp"
+                data-desc="Warm pillowy glutinous rice dumplings hand-snipped to order and tumbled in stone-milled toasted black sesame, crushed golden peanuts, and caramelized organic cane sugar."
+                data-ingredients="Steamed Glutinous Rice, Roasted Black Sesame, Crushed Peanuts, Fried Shallot Sugar"
+                data-pairing="Hot Cameron Highlands Teh O or Pandan Oolong">
+                <span class="topas-number">08</span>
+                <div class="topas-card-inner">
+                    <img src="public/muah-chee-1.webp" alt="Black Sesame Muah Chee" />
+                    <div class="topas-card-overlay">
+                        <h3 class="topas-dish-title">MUAH CHEE</h3>
+                        <span class="topas-dish-price">RM 36 • PENANG KUIH</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Card 09 -->
+            <article class="topas-card" data-cursor="DETAILS" data-title="Gula Melaka"
+                data-origin="Course 09 • Malacca Heritage" data-price="RM 42"
+                data-spice="Sweet &amp; Smoky • Palm Caramel"
+                data-dietary="100% Pork-Free • Vegetarian • Gluten-Free"
+                data-img="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=900&q=80"
+                data-desc="Silky pandan leaf custard layered with single-origin Malacca palm sugar caramel, smoked coconut snow, and Maldon sea salt flakes."
+                data-ingredients="Artisanal Gula Melaka, Fresh Pandan Extract, Smoked Santan Cream, Sea Salt"
+                data-pairing="Pulled Cameron Highlands Teh Tarik">
+                <span class="topas-number">09</span>
+                <div class="topas-card-inner">
+                    <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=800&q=80"
+                        alt="Gula Melaka" />
+                    <div class="topas-card-overlay">
+                        <h3 class="topas-dish-title">GULA MELAKA</h3>
+                        <span class="topas-dish-price">RM 42 • MALACCA</span>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- 2B. THE SPICE PANTRY, MINUMAN & HALAL FIRE CRAFT -->
+    <section class="pantry-section" id="pantry">
+        <div class="pantry-container">
+            <header class="pantry-header">
+                <div>
+                    <p class="pantry-kicker">100% PORK-FREE • HALAL-SOURCED • BATU LESUNG CRAFT</p>
+                    <h2 class="pantry-headline">FIRE, TEA &amp; SPICE.</h2>
+                </div>
+                <span class="pantry-pill-badge">Tap a drink or spice level</span>
+            </header>
+
+            <div class="pantry-bento-grid">
+                <!-- Bento Card 01: Interactive Minuman Showcase -->
+                <article class="pantry-card pantry-card-drinks">
+                    <div class="pantry-card-top">
+                        <span class="pantry-num">01</span>
+                        <span class="pantry-tag">Minuman Bar</span>
+                    </div>
+
+                    <div class="pantry-media-wrap">
+                        <img src="public/teh-tarik.jpg" alt="Pulled Malaysian Teh Tarik and Kopi Kaw" />
+                        <div class="kopitiam-steam" aria-hidden="true">
+                            <span></span><span></span><span></span>
+                        </div>
+                    </div>
+
+                    <div class="pantry-drink-tabs" role="group" aria-label="Signature Malaysian drinks">
+                        <button type="button" class="drink-tab active"
+                            data-drink-title="Cameron Teh Tarik • RM 16"
+                            data-drink-desc="Ceylon black tea pulled high to velvety foam with Santan cream &amp; sea salt.">
+                            Teh Tarik
+                        </button>
+                        <button type="button" class="drink-tab"
+                            data-drink-title="Ipoh Kopi Kaw • RM 18"
+                            data-drink-desc="Charcoal-roasted Liberica beans whipped with caramelized palm butter.">
+                            Kopi Kaw
+                        </button>
+                        <button type="button" class="drink-tab"
+                            data-drink-title="Asam Boi Fizz • RM 20"
+                            data-drink-desc="Fresh limau kasturi lime, salted preserved plum &amp; sparkling spring water.">
+                            Asam Boi
+                        </button>
+                        <button type="button" class="drink-tab"
+                            data-drink-title="Sirap Bandung • RM 19"
+                            data-drink-desc="Damascus rose reduction layered over pandan milk cloud &amp; basil seeds.">
+                            Bandung
+                        </button>
+                    </div>
+
+                    <div class="pantry-drink-readout">
+                        <h3 id="pantryDrinkTitle">Cameron Teh Tarik • RM 16</h3>
+                        <p id="pantryDrinkDesc">Ceylon black tea pulled high to velvety foam with Santan cream &amp; sea salt.</p>
+                    </div>
+                </article>
+
+                <!-- Bento Card 02: Interactive Sambal Heat Dial + Halal Sourcing -->
+                <article class="pantry-card pantry-card-spice">
+                    <div class="pantry-card-top">
+                        <span class="pantry-num">02</span>
+                        <span class="pantry-tag">Sambal &amp; Halal</span>
+                    </div>
+
+                    <h3 class="pantry-card-title">Batu Lesung Pounded Daily.</h3>
+                    <p class="pantry-card-copy">
+                        Zero pork, zero lard, zero alcohol. 100% JAKIM halal-certified meats &amp; stone-pounded fresh rempah. Pick your table's heat:
+                    </p>
+
+                    <div class="heat-selector" role="group" aria-label="Select sambal heat level">
+                        <button type="button" class="heat-btn"
+                            data-heat-pct="35%"
+                            data-heat-note="Gentle toasted coconut kerisik &amp; pandan warmth — great for first-timers.">
+                            Mild 🥥
+                        </button>
+                        <button type="button" class="heat-btn active"
+                            data-heat-pct="70%"
+                            data-heat-note="Classic 6-hour slow-fried sambal tumis with caramelized shallots &amp; tamarind.">
+                            Berempah 🌶️
+                        </button>
+                        <button type="button" class="heat-btn"
+                            data-heat-pct="100%"
+                            data-heat-note="Double fiery bird's-eye cili padi &amp; charred Kuching black pepper punch!">
+                            Pedas 🔥
+                        </button>
+                    </div>
+
+                    <div class="spice-meter">
+                        <span class="spice-meter-label">Heat</span>
+                        <div class="spice-meter-track">
+                            <div class="spice-meter-fill" id="pantryHeatFill"></div>
+                        </div>
+                    </div>
+
+                    <p class="pantry-heat-note" id="pantryHeatNote">
+                        Classic 6-hour slow-fried sambal tumis with caramelized shallots &amp; tamarind.
+                    </p>
+                </article>
+
+                <!-- Bento Card 03: Malaysian States Provenance & Kenduri -->
+                <article class="pantry-card pantry-card-states">
+                    <div class="pantry-card-top">
+                        <span class="pantry-num">03</span>
+                        <span class="pantry-tag">14 States Craft</span>
+                    </div>
+
+                    <h3 class="pantry-card-title">Sourced Across Malaysia.</h3>
+                    <p class="pantry-card-copy">
+                        Celebrating local farmers, spice estates &amp; coastal fishers—from Sabah tiger prawns to single-origin Melaka palm sugar.
+                    </p>
+
+                    <div class="states-chips">
+                        <span>Penang Asam</span>
+                        <span>Kelantan Santan</span>
+                        <span>Ipoh Hor Fun</span>
+                        <span>Sarawak Pepper</span>
+                        <span>Melaka Gula</span>
+                        <span>Sabah Prawns</span>
+                    </div>
+
+                    <div class="pantry-card-footer">
+                        <span class="pantry-diet-note">Vegetarian &amp; No-Belacan options ready</span>
+                        <button type="button" class="pantry-cta open-drawer magnetic">Book Tasting ↗</button>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. STACKED FIRE-TIMELINE CARDS -->
+    <section class="timeline-section" id="story">
+        <div class="timeline-stack">
+            <article class="history-card">
+                <img src="https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=900&q=80"
+                    alt="Malacca Spice Routes" />
+                <div class="history-info">
+                    <div class="card-story">
+                        <h3>The Spice Archipelago</h3>
+                        <p>Along the historic Straits of Malacca, fragrant pandan, lemongrass, and freshly pressed
+                            coconut milk came together to birth Malaysia's most iconic comfort meals.</p>
+                    </div>
+                    <div class="big-year">1890</div>
+                </div>
+            </article>
+
+            <article class="history-card">
+                <img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=900&q=80"
+                    alt="The Kopitiam Rebirth" />
+                <div class="history-info">
+                    <div class="card-story">
+                        <h3>The Kopitiam Ritual</h3>
+                        <p>From morning banana-leaf packets to bustling Kuala Lumpur night markets, traditional recipes
+                            evolved into a daily celebration uniting every walk of life.</p>
+                    </div>
+                    <div class="big-year">1963</div>
+                </div>
+            </article>
+
+            <article class="history-card">
+                <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=80"
+                    alt="Modern Fire Kitchen" />
+                <div class="history-info">
+                    <div class="card-story">
+                        <h3>Contemporary Fire Kitchen</h3>
+                        <p>At Sambal &amp; Smoke, we honour ancestral batu lesung spice pastes while elevating local
+                            ingredients over mangrove charcoal flames.</p>
+                    </div>
+                    <div class="big-year">2026</div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- 4. ANATOMY & ROTATING STARBURST -->
+    <section class="anatomy-section" id="anatomy">
+        <div class="watermark-bg">
+            <span>BATU LESUNG</span>
+            <span>CHARCOAL FIRE</span>
+            <span>FRESH SANTAN</span>
+            <span>SAMBAL TUMIS</span>
+        </div>
+
+        <img class="corner-ing ing-tl"
+            src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=300&q=80"
+            alt="Spices" />
+        <img class="corner-ing ing-tr"
+            src="https://images.unsplash.com/photo-1584270354949-c26b0d5b4a0c?auto=format&fit=crop&w=300&q=80"
+            alt="Cucumber" />
+        <img class="corner-ing ing-bl"
+            src="https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=300&q=80"
+            alt="Herbs" />
+        <img class="corner-ing ing-br"
+            src="https://images.unsplash.com/photo-1588252303782-cb80119abd6d?auto=format&fit=crop&w=300&q=80"
+            alt="Red Chili" />
+
+        <h2 class="anatomy-title">ANATOMY OF FLAVOUR</h2>
+
+        <div class="anatomy-center">
+            <ul class="ing-list left">
+                <li>Pandan Coconut Rice</li>
+                <li>Toasted Kerisik</li>
+                <li>Crispy Ikan Bilis</li>
+                <li>Smoked Wagyu</li>
+                <li>Roasted Peanuts</li>
+                <li>Sarawak Pepper</li>
+            </ul>
+
+            <div class="starburst-wrap">
+                <div class="starburst-bg"></div>
+                <img class="anatomy-dish-img"
+                    src="https://images.unsplash.com/photo-1626804475297-41608ea09aeb?auto=format&fit=crop&w=700&q=80"
+                    alt="Signature Dish Anatomy" />
+            </div>
+
+            <ul class="ing-list right">
+                <li>Charred Sambal Tumis</li>
+                <li>Torch Ginger Flower</li>
+                <li>Kaffir Lime Leaf</li>
+                <li>Calamansi Zest</li>
+                <li>Soft-Boiled Egg</li>
+                <li>Wild Ulam Raja</li>
+            </ul>
+        </div>
+
+        <h2 class="anatomy-title">SIGNATURE PLATTER</h2>
+    </section>
+
+    <!-- 4B. ESSENTIAL INFO: HOURS, PRIVATE KENDURI & LOCATION -->
+    <section class="visit-section" id="visit">
+        <div class="visit-header">
+            <div>
+                <p class="kopitiam-kicker">PLAN YOUR TABLE IN KUALA LUMPUR</p>
+                <h2 class="visit-headline">HOURS, KENDURI &amp; TAKEAWAY.</h2>
+            </div>
+            <button type="button" class="reserve-btn-dark open-drawer magnetic">Reserve a Table →</button>
+        </div>
+
+        <div class="visit-grid">
+            <article class="visit-card">
+                <span class="visit-num">01</span>
+                <h3>Opening Hours</h3>
+                <p><strong>Tuesday – Thursday:</strong> 5:30 PM – 11:00 PM</p>
+                <p><strong>Friday – Sunday:</strong> 12:00 PM – 3:00 PM &amp; 5:30 PM – 11:30 PM</p>
+                <p class="visit-muted">Closed on Mondays for rempah &amp; charcoal prep.</p>
+            </article>
+
+            <article class="visit-card">
+                <span class="visit-num">02</span>
+                <h3>Private Kenduri Feasts</h3>
+                <p>Hosting 6 to 18 guests? Experience our communal <em>Nasi Ambeng</em> banana-leaf feast cooked tableside over live mangrove embers.</p>
+                <p class="visit-muted">Custom tasting menus &amp; corporate dining available.</p>
+            </article>
+
+            <article class="visit-card">
+                <span class="visit-num">03</span>
+                <h3>Tapau &amp; Island Delivery</h3>
+                <p>Order our signature Nasi Lemak Berempah, Satay Kajang &amp; Kuih boxes for self-pickup or Klang Valley delivery via GrabFood.</p>
+                <p class="visit-muted">88 Jalan Petaling, 50000 KL • +60 3-2022 8899</p>
+            </article>
+        </div>
+    </section>
+
+    <!-- 4C. TEAL LOCATION & ILLUSTRATED MAP SECTION (Image 2 Style) -->
+    <section class="teal-map-section" id="location-map">
+        <!-- Golden Wavy Scalloped Top Edge -->
+        <div class="teal-wave-top" aria-hidden="true">
+            <svg viewBox="0 0 1440 72" preserveAspectRatio="none">
+                <path fill="#f7b618"
+                    d="M0,0 L1440,0 L1440,28 C1410,64 1380,64 1350,28 C1320,-8 1290,-8 1260,28 C1230,64 1200,64 1170,28 C1140,-8 1110,-8 1080,28 C1050,64 1020,64 990,28 C960,-8 930,-8 900,28 C870,64 840,64 810,28 C780,-8 750,-8 720,28 C690,64 660,64 630,28 C600,-8 570,-8 540,28 C510,64 480,64 450,28 C420,-8 390,-8 360,28 C330,64 300,64 270,28 C240,-8 210,-8 180,28 C150,64 120,64 90,28 C60,-8 30,-8 0,28 Z" />
+            </svg>
+        </div>
+
+        <!-- Faint Outlined Background Typography -->
+        <div class="map-outline-watermark" aria-hidden="true">KUALA LUMPUR</div>
+
+        <div class="teal-map-grid">
+            <div class="map-info-col">
+                <p class="map-kicker">SAMBAL &amp; SMOKE, IT'S AT</p>
+                <h2 class="map-headline">JALAN<br />PETALING</h2>
+
+                <div class="map-address-block">
+                    <span class="map-pin-icon" aria-hidden="true">📍</span>
+                    <p class="map-address-text">
+                        88 JALAN PETALING<br />
+                        50000 KUALA LUMPUR
+                    </p>
+                </div>
+
+                <div class="map-hours-box">
+                    <span class="hours-meta">TUE–THU FROM 5:30 PM • FRI–SUN FROM 12:00 PM</span>
+                    <strong class="hours-gold">JOM MAKAN!</strong>
+                    <span class="hours-sub">KL TIME: <strong id="klTime">--:--</strong> • OPEN TODAY</span>
+                </div>
+            </div>
+
+            <!-- Custom Illustrated Chinatown / Jalan Petaling Street Map -->
+            <div class="map-card-wrap">
+                <div class="illustrated-map-card" id="illustratedMapCard">
+                    <svg class="kl-map-svg" viewBox="0 0 640 460" role="img" aria-label="Illustrated map of 88 Jalan Petaling, Kuala Lumpur">
+                        <rect width="640" height="460" fill="#fffaf0" />
+                        <!-- Klang River Bend -->
+                        <path d="M-20,220 C120,175 210,275 340,220 C455,172 520,120 660,155" fill="none" stroke="#9ad8db" stroke-width="18" stroke-linecap="round" />
+
+                        <!-- City Street Grid -->
+                        <g stroke="#a33349" stroke-width="2.5" fill="#fde3a7" opacity="0.88">
+                            <rect x="35" y="34" width="66" height="44" rx="4" transform="rotate(-4 68 56)" />
+                            <rect x="122" y="28" width="84" height="52" rx="4" transform="rotate(2 164 54)" />
+                            <rect x="230" y="38" width="76" height="46" rx="4" transform="rotate(-3 268 61)" />
+                            <rect x="330" y="24" width="90" height="54" rx="4" />
+                            <rect x="445" y="42" width="74" height="48" rx="4" transform="rotate(4 482 66)" />
+                            <rect x="536" y="28" width="68" height="58" rx="4" />
+
+                            <rect x="44" y="102" width="78" height="52" rx="4" />
+                            <rect x="148" y="110" width="96" height="48" rx="4" transform="rotate(-2 196 134)" />
+                            <rect x="266" y="108" width="82" height="56" rx="4" />
+                            <rect x="372" y="98" width="88" height="50" rx="4" transform="rotate(3 416 123)" />
+                            <rect x="488" y="106" width="94" height="52" rx="4" />
+
+                            <rect x="42" y="268" width="84" height="54" rx="4" transform="rotate(2 84 295)" />
+                            <rect x="150" y="274" width="78" height="58" rx="4" />
+                            <rect x="252" y="282" width="94" height="50" rx="4" transform="rotate(-2 299 307)" />
+                            <rect x="374" y="266" width="86" height="56" rx="4" />
+                            <rect x="488" y="276" width="96" height="52" rx="4" transform="rotate(3 536 302)" />
+
+                            <rect x="64" y="355" width="92" height="52" rx="4" />
+                            <rect x="184" y="362" width="82" height="56" rx="4" transform="rotate(2 225 390)" />
+                            <rect x="292" y="356" width="104" height="50" rx="4" />
+                            <rect x="424" y="360" width="88" height="58" rx="4" transform="rotate(-3 468 389)" />
+                            <rect x="536" y="354" width="72" height="54" rx="4" />
+                        </g>
+
+                        <!-- Main Roads -->
+                        <path d="M0,188 L640,210 M0,338 L640,322 M218,0 L246,460 M468,0 L446,460" fill="none" stroke="#be1533" stroke-width="4" opacity="0.7" />
+                        <!-- Animated Walking Route from Pasar Seni LRT -->
+                        <path class="map-walking-route" d="M434,290 C410,315 370,326 332,336" fill="none" stroke="#f7b618" stroke-width="4" stroke-dasharray="8 7" stroke-linecap="round" />
+
+                        <!-- Landmark Teal Pills -->
+                        <g font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800" letter-spacing="1">
+                            <rect x="420" y="64" width="142" height="26" rx="13" fill="#1e9399" />
+                            <text x="491" y="81" text-anchor="middle" fill="#fffaf0">● KWAI CHAI HONG</text>
+
+                            <rect x="278" y="132" width="132" height="26" rx="13" fill="#1e9399" />
+                            <text x="344" y="149" text-anchor="middle" fill="#fffaf0">● CENTRAL MARKET</text>
+
+                            <rect x="366" y="264" width="136" height="26" rx="13" fill="#1e9399" />
+                            <text x="434" y="281" text-anchor="middle" fill="#fffaf0">● PASAR SENI LRT</text>
+
+                            <rect x="220" y="376" width="138" height="26" rx="13" fill="#1e9399" />
+                            <text x="289" y="393" text-anchor="middle" fill="#fffaf0">● JALAN PETALING</text>
+                        </g>
+
+                        <!-- Destination Target Ring & Marker Pin -->
+                        <ellipse cx="332" cy="336" rx="46" ry="20" fill="none" stroke="#be1533" stroke-width="3" opacity="0.75" />
+                        <g class="map-pin-group">
+                            <path d="M332,334 C332,334 308,304 308,286 A24,24 0 1,1 356,286 C356,304 332,334 332,334 Z" fill="#be1533" stroke="#fffaf0" stroke-width="3" />
+                            <text x="332" y="294" text-anchor="middle" fill="#fffaf0" font-family="Anton, sans-serif" font-size="22">S</text>
+                        </g>
+
+                        <!-- Yellow ¡Sini! Callout Tag -->
+                        <g transform="translate(154, 244) rotate(-5)">
+                            <rect width="148" height="52" rx="10" fill="#f7b618" stroke="#be1533" stroke-width="2" />
+                            <text x="74" y="24" text-anchor="middle" fill="#be1533" font-family="Syne, sans-serif" font-size="18" font-weight="800">¡Sini!</text>
+                            <text x="74" y="41" text-anchor="middle" fill="#0d241b" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="800">SAMBAL &amp; SMOKE</text>
+                        </g>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. BAR-TOPAS STYLE CRIMSON POSTER FOOTER (Image 1 Style) -->
+    <footer class="awwwards-footer" id="contact">
+        <div class="footer-glow" id="footerGlow" aria-hidden="true"></div>
+
+        <!-- Top Promo Card -->
+        <div class="footer-promo-row">
+            <button type="button" class="footer-promo-card open-drawer magnetic">
+                <div>
+                    <p class="promo-kicker">Sambal &amp; Smoke is also private kenduri, kopi bar, tapau...</p>
+                    <span class="promo-title">RESERVE<br />TABLE.KL</span>
+                </div>
+                <span class="promo-arrow" aria-hidden="true">↗</span>
+            </button>
+        </div>
+
+        <!-- Center Giant Headline + Interactive Touch-to-Bounce Malaysian Dishes -->
+        <div class="footer-poster-center">
+            <p class="footer-translation">Translation: to the charcoal woks, friends!</p>
+
+            <div class="footer-pinchos-stage">
+                <div class="footer-pinchos-row" id="footerDishesRow" aria-label="Interactive Malaysian dishes row">
+                    <button type="button" class="pincho-dish" title="Touch to bounce!">
+                        <img src="public/nasi-lemak.jpg" alt="Nasi Lemak" />
+                    </button>
+                    <button type="button" class="pincho-dish" title="Touch to bounce!">
+                        <img src="https://images.unsplash.com/photo-1626804475297-41608ea09aeb?auto=format&fit=crop&w=400&q=80" alt="Wagyu Rendang" />
+                    </button>
+                    <button type="button" class="pincho-dish" title="Touch to bounce!">
+                        <img src="public/satay-kajang.jpg" alt="Satay Kajang" />
+                    </button>
+                    <button type="button" class="pincho-dish" title="Touch to bounce!">
+                        <img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=400&q=80" alt="Asam Laksa" />
+                    </button>
+                    <button type="button" class="pincho-dish" title="Touch to bounce!">
+                        <img src="public/roti-canai.jpg" alt="Roti Canai" />
+                    </button>
+                    <button type="button" class="pincho-dish" title="Touch to bounce!">
+                        <img src="https://images.unsplash.com/photo-1555126634-323283e090fa?auto=format&fit=crop&w=400&q=80" alt="Char Kway Teow" />
+                    </button>
+                    <button type="button" class="pincho-dish" title="Touch to bounce!">
+                        <img src="public/muah-chee-1.webp" alt="Muah Chee" />
+                    </button>
+                    <button type="button" class="pincho-dish" title="Touch to bounce!">
+                        <img src="public/teh-tarik.jpg" alt="Teh Tarik" />
+                    </button>
+                    <button type="button" class="pincho-dish" title="Touch to bounce!">
+                        <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=400&q=80" alt="Gula Melaka" />
+                    </button>
+                </div>
+
+                <h2 class="footer-poster-title" id="footerWordmark">¡MAKAN!</h2>
+            </div>
+        </div>
+
+        <!-- Bottom Bar -->
+        <div class="footer-bottom">
+            <div class="footer-brand-stack">
+                <span class="footer-mini-kicker">FIRE &amp; SPICE</span>
+                <span class="footer-mini-logo">SAMBAL</span>
+                <span class="footer-psst">PSST... TOUCH THE DISHES.</span>
+            </div>
+
+            <div class="footer-links-mid">
+                <span>@sambalandsmoke</span>
+                <span>@kopitiam.kl</span>
+                <span>100% Pork-Free</span>
+                <span>©2026 Sambal &amp; Smoke KL</span>
+                <button class="go-top-link magnetic" id="backToTop">Back to top ↑</button>
+            </div>
+
+            <div class="footer-credits-right">
+                <span>🔥 Mangrove Charcoal Fire</span>
+                <span>🍛 Handcrafted in Kuala Lumpur</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- DISH DETAILS MODAL -->
+    <div class="dish-modal-backdrop" id="dishModalBackdrop">
+        <div class="dish-modal" id="dishModal">
+            <button class="modal-close" id="closeDishModal" aria-label="Close modal">✕</button>
+            <div class="modal-img-wrap">
+                <img id="modalImg" src="" alt="Dish preview" />
+            </div>
+            <div class="modal-body">
+                <div>
+                    <p class="modal-origin" id="modalOrigin">Course 01</p>
+                    <h3 class="modal-title" id="modalTitle">Dish Name</h3>
+                    <p class="modal-price" id="modalPrice">RM 00</p>
+                    <p class="modal-desc" id="modalDesc">Description goes here.</p>
+
+                    <div class="modal-specs">
+                        <div>
+                            <strong>Spice &amp; Flavour Profile</strong>
+                            <span id="modalSpice"></span>
+                        </div>
+                        <div>
+                            <strong>Dietary &amp; Sourcing</strong>
+                            <span id="modalDietary"></span>
+                        </div>
+                        <div>
+                            <strong>Key Ingredients</strong>
+                            <span id="modalIngredients"></span>
+                        </div>
+                        <div>
+                            <strong>Chef's Pairing</strong>
+                            <span id="modalPairing"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="confirm-btn" id="modalReserveBtn">Reserve Table For This Menu</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- RESERVATION DRAWER -->
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+    <aside class="drawer-panel" id="drawerPanel">
+        <div class="drawer-top">
+            <div>
+                <p
+                    style="font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-sambal); margin-bottom: 0.25rem;">
+                    Tempah Meja</p>
+                <h3>Reserve a Table</h3>
+            </div>
+            <button class="close-drawer" id="closeDrawer" aria-label="Close">✕</button>
+        </div>
+
+        <form class="drawer-form" id="bookingForm">
+            <div class="field-group drawer-item">
+                <label>Number of Guests</label>
+                <div class="guest-pills">
+                    <button type="button" class="guest-pill active">2 Pax</button>
+                    <button type="button" class="guest-pill">4 Pax</button>
+                    <button type="button" class="guest-pill">6 Pax</button>
+                    <button type="button" class="guest-pill">Private</button>
+                </div>
+            </div>
+
+            <div class="field-group drawer-item">
+                <label>Select Date</label>
+                <input type="date" required />
+            </div>
+
+            <div class="field-group drawer-item">
+                <label>Dining Seating</label>
+                <select>
+                    <option>6:30 PM — First Seating (Sunset)</option>
+                    <option>8:30 PM — Second Seating (Candlelight)</option>
+                    <option>10:00 PM — Chef's Counter Tasting</option>
+                </select>
+            </div>
+
+            <div class="field-group drawer-item">
+                <label>Spice &amp; Dietary Note</label>
+                <select>
+                    <option>Standard Berempah (Medium Sambal)</option>
+                    <option>Extra Pedas 🔥 (Cili Padi Sambal)</option>
+                    <option>Mild / Non-Spicy</option>
+                    <option>No Belacan / Vegetarian-Friendly</option>
+                </select>
+            </div>
+
+            <div class="field-group drawer-item">
+                <label>Your Name</label>
+                <input type="text" placeholder="e.g. Aiman / Rishon" required />
+            </div>
+
+            <div class="drawer-item">
+                <button type="submit" class="confirm-btn">Confirm Reservation</button>
+                <div class="booking-toast" id="bookingToast">
+                    Terima Kasih! Your table at SAMBAL &amp; SMOKE is reserved.
+                </div>
+            </div>
+        </form>
+
+        <p style="font-size: 0.78rem; color: rgba(13, 36, 27, 0.7); font-weight: 600;">
+            88 Jalan Petaling, 50000 Kuala Lumpur • +60 3-2022 8899
+        </p>
+    </aside>
+
+    <!-- Lenis + GSAP + ScrollTrigger -->
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="script.js" type="module"></script>
+</body>
+
+</html>
