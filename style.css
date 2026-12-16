@@ -87,11 +87,12 @@ body {
 
 .cursor-dot {
     position: fixed;
+    width: 20px;
+    height: 20px;
     top: 0;
     left: 0;
-    width: 8px;
-    height: 8px;
-    background-color: var(--accent-sambal);
+    /* background-color: var(--accent-sambal); */
+    background-color: #1e9399;
     border-radius: 50%;
     pointer-events: none;
     z-index: 1005;
@@ -104,7 +105,8 @@ body {
     left: 0;
     width: 42px;
     height: 42px;
-    border: 1.5px solid rgba(230, 168, 58, 0.9);
+    /* border: 1.5px solid rgba(230, 168, 58, 0.9); */
+    /* border: 1.5px solid #1e9399; */
     border-radius: 50%;
     pointer-events: none;
     z-index: 1004;
@@ -1848,7 +1850,7 @@ body {
 /* --- 4C. TEAL LOCATION & ILLUSTRATED MAP SECTION --- */
 .teal-map-section {
     position: relative;
-    /* background-color: #1e9399;  */
+    /* background-color: #1e9399; sky-blue  */
     background-color: #f2d59b;
     color: var(--bg-cream);
     padding: 7.5rem 3.5rem 6rem;
