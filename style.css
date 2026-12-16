@@ -87,13 +87,20 @@ body {
 
 .cursor-dot {
     position: fixed;
-    width: 20px;
-    height: 20px;
+    width: 60px;
+    height:60px;
+    /* width: 20px; */
+    /* object-fit: cover; */
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-image: url(public/11006672.png);
     top: 0;
     left: 0;
     /* background-color: var(--accent-sambal); */
-    background-color: #1e9399;
+    /* background-color: #1e9399; */
     border-radius: 50%;
+    border: 5px solid whitesmoke;
     pointer-events: none;
     z-index: 1005;
     transform: translate(-50%, -50%);
