@@ -73,9 +73,10 @@ function updateKLTime() {
 updateKLTime();
 setInterval(updateKLTime, 15000);
 
-// 2. Dual-Layer Magnetic Cursor + Magnetic Buttons
+// 2. Dual-Layer Magnetic Cursor + Tapered Comet Tail + Magnetic Buttons
 const dot = document.getElementById("cursorDot");
 const ring = document.getElementById("cursorRing");
+const tailCanvas = document.getElementById("cursorTailCanvas");
 
 if (!isTouchDevice && dot && ring) {
     const dotX = gsap.quickTo(dot, "left", { duration: 0.08, ease: "power3" });
@@ -83,20 +84,142 @@ if (!isTouchDevice && dot && ring) {
     const ringX = gsap.quickTo(ring, "left", { duration: 0.35, ease: "power3" });
     const ringY = gsap.quickTo(ring, "top", { duration: 0.35, ease: "power3" });
 
+    let mouseX = window.innerWidth / 2;
+    let mouseY = window.innerHeight / 2;
+    let hasMoved = false;
+    let isTailPaused = false;
+
     window.addEventListener("mousemove", (e) => {
-        dotX(e.clientX);
-        dotY(e.clientY);
-        ringX(e.clientX);
-        ringY(e.clientY);
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        hasMoved = true;
+        dotX(mouseX);
+        dotY(mouseY);
+        ringX(mouseX);
+        ringY(mouseY);
     });
+
+    document.addEventListener("mouseleave", () => {
+        hasMoved = false;
+    });
+
+    // Smooth Tapered Canvas Tail + Fast-Sweep Ember Sparks
+    if (tailCanvas && !prefersReducedMotion) {
+        const tCtx = tailCanvas.getContext("2d");
+        let tWidth = 0;
+        let tHeight = 0;
+
+        function resizeTailCanvas() {
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            tWidth = window.innerWidth;
+            tHeight = window.innerHeight;
+            tailCanvas.width = tWidth * dpr;
+            tailCanvas.height = tHeight * dpr;
+            if (tCtx) tCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        resizeTailCanvas();
+        window.addEventListener("resize", resizeTailCanvas);
+
+        const trailCount = 18;
+        const trail = Array.from({ length: trailCount }, () => ({ x: mouseX, y: mouseY }));
+        const sparks = [];
+        let lastSparkX = mouseX;
+        let lastSparkY = mouseY;
+
+        gsap.ticker.add(() => {
+            if (!tCtx) return;
+            tCtx.clearRect(0, 0, tWidth, tHeight);
+
+            if (!hasMoved || isTailPaused) {
+                for (let i = 0; i < trailCount; i++) {
+                    trail[i].x += (mouseX - trail[i].x) * 0.35;
+                    trail[i].y += (mouseY - trail[i].y) * 0.35;
+                }
+                return;
+            }
+
+            // Head follows cursor, each segment follows the previous one
+            trail[0].x += (mouseX - trail[0].x) * 0.52;
+            trail[0].y += (mouseY - trail[0].y) * 0.52;
+
+            for (let i = 1; i < trailCount; i++) {
+                trail[i].x += (trail[i - 1].x - trail[i].x) * 0.38;
+                trail[i].y += (trail[i - 1].y - trail[i].y) * 0.38;
+            }
+
+            // Spawn subtle spice sparks on fast cursor movement
+            const speed = Math.hypot(mouseX - lastSparkX, mouseY - lastSparkY);
+            if (speed > 18 && sparks.length < 28) {
+                sparks.push({
+                    x: mouseX + (Math.random() - 0.5) * 8,
+                    y: mouseY + (Math.random() - 0.5) * 8,
+                    vx: (Math.random() - 0.5) * 1.4,
+                    vy: (Math.random() - 0.5) * 1.4 - 0.4,
+                    r: 1.8 + Math.random() * 2.4,
+                    life: 1
+                });
+            }
+            lastSparkX = mouseX;
+            lastSparkY = mouseY;
+
+            // Draw smooth tapered ribbon from tip to head
+            for (let i = trailCount - 1; i > 0; i--) {
+                const p1 = trail[i];
+                const p2 = trail[i - 1];
+                const progress = 1 - i / trailCount; // 0 at tip, ~1 at head
+                const lineWidth = Math.max(0.8, progress * 15);
+
+                tCtx.beginPath();
+                tCtx.moveTo(p1.x, p1.y);
+                tCtx.lineTo(p2.x, p2.y);
+                tCtx.lineCap = "round";
+                tCtx.lineJoin = "round";
+                tCtx.lineWidth = lineWidth;
+                tCtx.strokeStyle =
+                    progress > 0.65
+                        ? `rgba(255, 210, 63, ${progress * 0.72})`
+                        : `rgba(217, 82, 50, ${progress * 0.65})`;
+                tCtx.stroke();
+
+                // Crisp warm cream inner core near head
+                if (progress > 0.45) {
+                    tCtx.beginPath();
+                    tCtx.moveTo(p1.x, p1.y);
+                    tCtx.lineTo(p2.x, p2.y);
+                    tCtx.lineCap = "round";
+                    tCtx.lineWidth = lineWidth * 0.36;
+                    tCtx.strokeStyle = `rgba(246, 241, 227, ${progress * 0.55})`;
+                    tCtx.stroke();
+                }
+            }
+
+            // Update and render fast-sweep sparks
+            for (let i = sparks.length - 1; i >= 0; i--) {
+                const s = sparks[i];
+                s.x += s.vx;
+                s.y += s.vy;
+                s.life -= 0.045;
+                if (s.life <= 0) {
+                    sparks.splice(i, 1);
+                    continue;
+                }
+                tCtx.beginPath();
+                tCtx.arc(s.x, s.y, s.r * s.life, 0, Math.PI * 2);
+                tCtx.fillStyle = `rgba(255, 210, 63, ${s.life * 0.85})`;
+                tCtx.fill();
+            }
+        });
+    }
 
     document.querySelectorAll(".topas-card").forEach((card) => {
         card.addEventListener("mouseenter", () => {
+            isTailPaused = true;
             ring.classList.add("is-expanded");
             ring.textContent = card.dataset.cursor || "DETAILS";
             gsap.to(dot, { scale: 0, duration: 0.2 });
         });
         card.addEventListener("mouseleave", () => {
+            isTailPaused = false;
             ring.classList.remove("is-expanded");
             ring.textContent = "";
             gsap.to(dot, { scale: 1, duration: 0.2 });

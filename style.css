@@ -75,13 +75,28 @@ body {
     overflow: hidden;
 }
 
-/* Dual-Layer Magnetic Cursor */
+/* Dual-Layer Magnetic Cursor + Tapered Tail */
 @media (pointer: fine) {
 
     body,
     a,
     button {
         cursor: none;
+    }
+}
+
+.cursor-tail-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1003;
+}
+
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+    .cursor-tail-canvas {
+        display: none;
     }
 }
 
@@ -1662,6 +1677,11 @@ body {
     font-weight: 800;
     letter-spacing: -0.02em;
     text-transform: uppercase;
+    background: linear-gradient(to right,
+     transparent, #0d241b, transparent     /* new added */
+    );
+    -webkit-background-clip: text; /* new added */
+    -webkit-text-fill-color: #99999900; /* new added */
 }
 
 .anatomy-center {
