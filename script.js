@@ -73,162 +73,117 @@ function updateKLTime() {
 updateKLTime();
 setInterval(updateKLTime, 15000);
 
-// 2. Dual-Layer Magnetic Cursor + Tapered Comet Tail + Magnetic Buttons
+// 2. CRAV-Style 8-Point SVG Spline + 4 Stacked Food Badges Cursor
+const trailOverlay = document.getElementById("cursorTrailOverlay");
+const trailPath = document.getElementById("cursorTrailPath");
 const dot = document.getElementById("cursorDot");
+const badge1 = document.getElementById("cursorBadge1");
+const badge2 = document.getElementById("cursorBadge2");
+const badge3 = document.getElementById("cursorBadge3");
 const ring = document.getElementById("cursorRing");
-const tailCanvas = document.getElementById("cursorTailCanvas");
 
-if (!isTouchDevice && dot && ring) {
-    const dotX = gsap.quickTo(dot, "left", { duration: 0.08, ease: "power3" });
-    const dotY = gsap.quickTo(dot, "top", { duration: 0.08, ease: "power3" });
+if (!isTouchDevice && !prefersReducedMotion && trailOverlay && trailPath && dot && ring) {
     const ringX = gsap.quickTo(ring, "left", { duration: 0.35, ease: "power3" });
     const ringY = gsap.quickTo(ring, "top", { duration: 0.35, ease: "power3" });
 
     let mouseX = window.innerWidth / 2;
     let mouseY = window.innerHeight / 2;
     let hasMoved = false;
-    let isTailPaused = false;
+
+    const pointCount = 8;
+    const points = Array.from({ length: pointCount }, () => ({ x: mouseX, y: mouseY }));
+    let angle1 = 0;
+    let angle2 = 0;
 
     window.addEventListener("mousemove", (e) => {
         mouseX = e.clientX;
         mouseY = e.clientY;
-        hasMoved = true;
-        dotX(mouseX);
-        dotY(mouseY);
+        if (!hasMoved) {
+            hasMoved = true;
+            for (let i = 0; i < pointCount; i++) {
+                points[i].x = mouseX;
+                points[i].y = mouseY;
+            }
+            trailOverlay.classList.add("is-active");
+        }
         ringX(mouseX);
         ringY(mouseY);
     });
 
     document.addEventListener("mouseleave", () => {
+        trailOverlay.classList.remove("is-active");
         hasMoved = false;
     });
 
-    // Smooth Tapered Canvas Tail + Fast-Sweep Ember Sparks
-    if (tailCanvas && !prefersReducedMotion) {
-        const tCtx = tailCanvas.getContext("2d");
-        let tWidth = 0;
-        let tHeight = 0;
+    gsap.ticker.add(() => {
+        if (!hasMoved) return;
 
-        function resizeTailCanvas() {
-            const dpr = Math.min(window.devicePixelRatio || 1, 2);
-            tWidth = window.innerWidth;
-            tHeight = window.innerHeight;
-            tailCanvas.width = tWidth * dpr;
-            tailCanvas.height = tHeight * dpr;
-            if (tCtx) tCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        // 8-point spring/lerp chain (P[0] tracks mouse, P[1..7] follow sequentially)
+        points[0].x += (mouseX - points[0].x) * 0.72;
+        points[0].y += (mouseY - points[0].y) * 0.72;
+
+        for (let i = 1; i < pointCount; i++) {
+            points[i].x += (points[i - 1].x - points[i].x) * 0.36;
+            points[i].y += (points[i - 1].y - points[i].y) * 0.36;
         }
-        resizeTailCanvas();
-        window.addEventListener("resize", resizeTailCanvas);
 
-        const trailCount = 18;
-        const trail = Array.from({ length: trailCount }, () => ({ x: mouseX, y: mouseY }));
-        const sparks = [];
-        let lastSparkX = mouseX;
-        let lastSparkY = mouseY;
+        // Midpoint Quadratic Bezier SVG Path across P[0..7]
+        let d = `M ${points[0].x.toFixed(1)} ${points[0].y.toFixed(1)}`;
+        for (let i = 1; i < pointCount - 1; i++) {
+            const midX = (points[i].x + points[i + 1].x) * 0.5;
+            const midY = (points[i].y + points[i + 1].y) * 0.5;
+            d += ` Q ${points[i].x.toFixed(1)} ${points[i].y.toFixed(1)}, ${midX.toFixed(1)} ${midY.toFixed(1)}`;
+        }
+        d += ` L ${points[pointCount - 1].x.toFixed(1)} ${points[pointCount - 1].y.toFixed(1)}`;
+        trailPath.setAttribute("d", d);
 
-        gsap.ticker.add(() => {
-            if (!tCtx) return;
-            tCtx.clearRect(0, 0, tWidth, tHeight);
+        // Directional rotation for middle badges (P[3] & P[5])
+        const dx1 = points[3].x - points[2].x;
+        const dy1 = points[3].y - points[2].y;
+        if (Math.hypot(dx1, dy1) > 0.6) {
+            angle1 = (Math.atan2(dy1, dx1) * 180) / Math.PI;
+        }
 
-            if (!hasMoved || isTailPaused) {
-                for (let i = 0; i < trailCount; i++) {
-                    trail[i].x += (mouseX - trail[i].x) * 0.35;
-                    trail[i].y += (mouseY - trail[i].y) * 0.35;
-                }
-                return;
-            }
+        const dx2 = points[5].x - points[4].x;
+        const dy2 = points[5].y - points[4].y;
+        if (Math.hypot(dx2, dy2) > 0.6) {
+            angle2 = (Math.atan2(dy2, dx2) * 180) / Math.PI;
+        }
 
-            // Head follows cursor, each segment follows the previous one
-            trail[0].x += (mouseX - trail[0].x) * 0.52;
-            trail[0].y += (mouseY - trail[0].y) * 0.52;
-
-            for (let i = 1; i < trailCount; i++) {
-                trail[i].x += (trail[i - 1].x - trail[i].x) * 0.38;
-                trail[i].y += (trail[i - 1].y - trail[i].y) * 0.38;
-            }
-
-            // Spawn subtle spice sparks on fast cursor movement
-            const speed = Math.hypot(mouseX - lastSparkX, mouseY - lastSparkY);
-            if (speed > 18 && sparks.length < 28) {
-                sparks.push({
-                    x: mouseX + (Math.random() - 0.5) * 8,
-                    y: mouseY + (Math.random() - 0.5) * 8,
-                    vx: (Math.random() - 0.5) * 1.4,
-                    vy: (Math.random() - 0.5) * 1.4 - 0.4,
-                    r: 1.8 + Math.random() * 2.4,
-                    life: 1
-                });
-            }
-            lastSparkX = mouseX;
-            lastSparkY = mouseY;
-
-            // Draw smooth tapered ribbon from tip to head
-            for (let i = trailCount - 1; i > 0; i--) {
-                const p1 = trail[i];
-                const p2 = trail[i - 1];
-                const progress = 1 - i / trailCount; // 0 at tip, ~1 at head
-                const lineWidth = Math.max(0.8, progress * 15);
-
-                tCtx.beginPath();
-                tCtx.moveTo(p1.x, p1.y);
-                tCtx.lineTo(p2.x, p2.y);
-                tCtx.lineCap = "round";
-                tCtx.lineJoin = "round";
-                tCtx.lineWidth = lineWidth;
-                tCtx.strokeStyle =
-                    progress > 0.65
-                        ? `rgba(255, 210, 63, ${progress * 0.72})`
-                        : `rgba(217, 82, 50, ${progress * 0.65})`;
-                tCtx.stroke();
-
-                // Crisp warm cream inner core near head
-                if (progress > 0.45) {
-                    tCtx.beginPath();
-                    tCtx.moveTo(p1.x, p1.y);
-                    tCtx.lineTo(p2.x, p2.y);
-                    tCtx.lineCap = "round";
-                    tCtx.lineWidth = lineWidth * 0.36;
-                    tCtx.strokeStyle = `rgba(246, 241, 227, ${progress * 0.55})`;
-                    tCtx.stroke();
-                }
-            }
-
-            // Update and render fast-sweep sparks
-            for (let i = sparks.length - 1; i >= 0; i--) {
-                const s = sparks[i];
-                s.x += s.vx;
-                s.y += s.vy;
-                s.life -= 0.045;
-                if (s.life <= 0) {
-                    sparks.splice(i, 1);
-                    continue;
-                }
-                tCtx.beginPath();
-                tCtx.arc(s.x, s.y, s.r * s.life, 0, Math.PI * 2);
-                tCtx.fillStyle = `rgba(255, 210, 63, ${s.life * 0.85})`;
-                tCtx.fill();
-            }
-        });
-    }
+        dot.style.transform = `translate3d(${points[0].x}px, ${points[0].y}px, 0) translate(-50%, -50%)`;
+        if (badge1) {
+            badge1.style.transform = `translate3d(${points[3].x}px, ${points[3].y}px, 0) translate(-50%, -50%) rotate(${angle1.toFixed(1)}deg)`;
+        }
+        if (badge2) {
+            badge2.style.transform = `translate3d(${points[5].x}px, ${points[5].y}px, 0) translate(-50%, -50%) rotate(${angle2.toFixed(1)}deg)`;
+        }
+        if (badge3) {
+            badge3.style.transform = `translate3d(${points[7].x}px, ${points[7].y}px, 0) translate(-50%, -50%)`;
+        }
+    });
 
     document.querySelectorAll(".topas-card").forEach((card) => {
         card.addEventListener("mouseenter", () => {
-            isTailPaused = true;
+            trailOverlay.classList.add("is-hidden");
             ring.classList.add("is-expanded");
             ring.textContent = card.dataset.cursor || "DETAILS";
-            gsap.to(dot, { scale: 0, duration: 0.2 });
         });
         card.addEventListener("mouseleave", () => {
-            isTailPaused = false;
+            trailOverlay.classList.remove("is-hidden");
             ring.classList.remove("is-expanded");
             ring.textContent = "";
-            gsap.to(dot, { scale: 1, duration: 0.2 });
         });
     });
 
     document.querySelectorAll("a, button").forEach((el) => {
-        el.addEventListener("mouseenter", () => ring.classList.add("is-link"));
-        el.addEventListener("mouseleave", () => ring.classList.remove("is-link"));
+        el.addEventListener("mouseenter", () => {
+            trailOverlay.classList.add("is-hidden");
+            ring.classList.add("is-link");
+        });
+        el.addEventListener("mouseleave", () => {
+            trailOverlay.classList.remove("is-hidden");
+            ring.classList.remove("is-link");
+        });
     });
 
     // Magnetic Pull on Key Interactive Buttons
@@ -254,6 +209,7 @@ if (!isTouchDevice && dot && ring) {
         });
     });
 } else {
+    if (trailOverlay) trailOverlay.style.display = "none";
     if (dot) dot.style.display = "none";
     if (ring) ring.style.display = "none";
 }

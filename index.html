@@ -20,8 +20,25 @@
     <div class="scroll-progress" aria-hidden="true">
         <div class="scroll-progress-bar" id="scrollProgressBar"></div>
     </div>
-    <canvas class="cursor-tail-canvas" id="cursorTailCanvas" aria-hidden="true"></canvas>
-    <div class="cursor-dot" id="cursorDot"></div>
+    <!-- CRAV-style 8-Point SVG Spline + 4 Stacked Food Badges Cursor -->
+    <div class="cursor-trail-overlay" id="cursorTrailOverlay" aria-hidden="true">
+        <svg class="cursor-trail-svg" id="cursorTrailSvg">
+            <path id="cursorTrailPath" d="" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"
+                stroke-linejoin="round" />
+        </svg>
+        <div class="cursor-badge cursor-badge-0" id="cursorDot">
+            <img src="public/magnific_shrimp-woton-soup.png" alt="" draggable="false" />
+        </div>
+        <div class="cursor-badge cursor-badge-1" id="cursorBadge1">
+            <img src="public/nasi-lemak.jpg" alt="" draggable="false" />
+        </div>
+        <div class="cursor-badge cursor-badge-2" id="cursorBadge2">
+            <img src="public/satay-kajang.jpg" alt="" draggable="false" />
+        </div>
+        <div class="cursor-badge cursor-badge-3" id="cursorBadge3">
+            <img src="public/muah-chee-1.webp" alt="" draggable="false" />
+        </div>
+    </div>
     <div class="cursor-ring" id="cursorRing"></div>
 
     <div class="preloader">
