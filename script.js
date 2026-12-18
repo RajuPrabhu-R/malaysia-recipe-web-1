@@ -73,117 +73,39 @@ function updateKLTime() {
 updateKLTime();
 setInterval(updateKLTime, 15000);
 
-// 2. CRAV-Style 8-Point SVG Spline + 4 Stacked Food Badges Cursor
-const trailOverlay = document.getElementById("cursorTrailOverlay");
-const trailPath = document.getElementById("cursorTrailPath");
+// 2. Dual-Layer Magnetic Cursor + Magnetic Buttons
 const dot = document.getElementById("cursorDot");
-const badge1 = document.getElementById("cursorBadge1");
-const badge2 = document.getElementById("cursorBadge2");
-const badge3 = document.getElementById("cursorBadge3");
 const ring = document.getElementById("cursorRing");
 
-if (!isTouchDevice && !prefersReducedMotion && trailOverlay && trailPath && dot && ring) {
+if (!isTouchDevice && dot && ring) {
+    const dotX = gsap.quickTo(dot, "left", { duration: 0.08, ease: "power3" });
+    const dotY = gsap.quickTo(dot, "top", { duration: 0.08, ease: "power3" });
     const ringX = gsap.quickTo(ring, "left", { duration: 0.35, ease: "power3" });
     const ringY = gsap.quickTo(ring, "top", { duration: 0.35, ease: "power3" });
 
-    let mouseX = window.innerWidth / 2;
-    let mouseY = window.innerHeight / 2;
-    let hasMoved = false;
-
-    const pointCount = 8;
-    const points = Array.from({ length: pointCount }, () => ({ x: mouseX, y: mouseY }));
-    let angle1 = 0;
-    let angle2 = 0;
-
     window.addEventListener("mousemove", (e) => {
-        mouseX = e.clientX;
-        mouseY = e.clientY;
-        if (!hasMoved) {
-            hasMoved = true;
-            for (let i = 0; i < pointCount; i++) {
-                points[i].x = mouseX;
-                points[i].y = mouseY;
-            }
-            trailOverlay.classList.add("is-active");
-        }
-        ringX(mouseX);
-        ringY(mouseY);
-    });
-
-    document.addEventListener("mouseleave", () => {
-        trailOverlay.classList.remove("is-active");
-        hasMoved = false;
-    });
-
-    gsap.ticker.add(() => {
-        if (!hasMoved) return;
-
-        // 8-point spring/lerp chain (P[0] tracks mouse, P[1..7] follow sequentially)
-        points[0].x += (mouseX - points[0].x) * 0.72;
-        points[0].y += (mouseY - points[0].y) * 0.72;
-
-        for (let i = 1; i < pointCount; i++) {
-            points[i].x += (points[i - 1].x - points[i].x) * 0.36;
-            points[i].y += (points[i - 1].y - points[i].y) * 0.36;
-        }
-
-        // Midpoint Quadratic Bezier SVG Path across P[0..7]
-        let d = `M ${points[0].x.toFixed(1)} ${points[0].y.toFixed(1)}`;
-        for (let i = 1; i < pointCount - 1; i++) {
-            const midX = (points[i].x + points[i + 1].x) * 0.5;
-            const midY = (points[i].y + points[i + 1].y) * 0.5;
-            d += ` Q ${points[i].x.toFixed(1)} ${points[i].y.toFixed(1)}, ${midX.toFixed(1)} ${midY.toFixed(1)}`;
-        }
-        d += ` L ${points[pointCount - 1].x.toFixed(1)} ${points[pointCount - 1].y.toFixed(1)}`;
-        trailPath.setAttribute("d", d);
-
-        // Directional rotation for middle badges (P[3] & P[5])
-        const dx1 = points[3].x - points[2].x;
-        const dy1 = points[3].y - points[2].y;
-        if (Math.hypot(dx1, dy1) > 0.6) {
-            angle1 = (Math.atan2(dy1, dx1) * 180) / Math.PI;
-        }
-
-        const dx2 = points[5].x - points[4].x;
-        const dy2 = points[5].y - points[4].y;
-        if (Math.hypot(dx2, dy2) > 0.6) {
-            angle2 = (Math.atan2(dy2, dx2) * 180) / Math.PI;
-        }
-
-        dot.style.transform = `translate3d(${points[0].x}px, ${points[0].y}px, 0) translate(-50%, -50%)`;
-        if (badge1) {
-            badge1.style.transform = `translate3d(${points[3].x}px, ${points[3].y}px, 0) translate(-50%, -50%) rotate(${angle1.toFixed(1)}deg)`;
-        }
-        if (badge2) {
-            badge2.style.transform = `translate3d(${points[5].x}px, ${points[5].y}px, 0) translate(-50%, -50%) rotate(${angle2.toFixed(1)}deg)`;
-        }
-        if (badge3) {
-            badge3.style.transform = `translate3d(${points[7].x}px, ${points[7].y}px, 0) translate(-50%, -50%)`;
-        }
+        dotX(e.clientX);
+        dotY(e.clientY);
+        ringX(e.clientX);
+        ringY(e.clientY);
     });
 
     document.querySelectorAll(".topas-card").forEach((card) => {
         card.addEventListener("mouseenter", () => {
-            trailOverlay.classList.add("is-hidden");
             ring.classList.add("is-expanded");
             ring.textContent = card.dataset.cursor || "DETAILS";
+            gsap.to(dot, { scale: 0, duration: 0.2 });
         });
         card.addEventListener("mouseleave", () => {
-            trailOverlay.classList.remove("is-hidden");
             ring.classList.remove("is-expanded");
             ring.textContent = "";
+            gsap.to(dot, { scale: 1, duration: 0.2 });
         });
     });
 
     document.querySelectorAll("a, button").forEach((el) => {
-        el.addEventListener("mouseenter", () => {
-            trailOverlay.classList.add("is-hidden");
-            ring.classList.add("is-link");
-        });
-        el.addEventListener("mouseleave", () => {
-            trailOverlay.classList.remove("is-hidden");
-            ring.classList.remove("is-link");
-        });
+        el.addEventListener("mouseenter", () => ring.classList.add("is-link"));
+        el.addEventListener("mouseleave", () => ring.classList.remove("is-link"));
     });
 
     // Magnetic Pull on Key Interactive Buttons
@@ -209,7 +131,6 @@ if (!isTouchDevice && !prefersReducedMotion && trailOverlay && trailPath && dot 
         });
     });
 } else {
-    if (trailOverlay) trailOverlay.style.display = "none";
     if (dot) dot.style.display = "none";
     if (ring) ring.style.display = "none";
 }

@@ -75,7 +75,7 @@ body {
     overflow: hidden;
 }
 
-/* CRAV-Style 8-Point SVG Spline + 4 Stacked Food Badges Cursor */
+/* Dual-Layer Magnetic Cursor */
 @media (pointer: fine) {
 
     body,
@@ -85,81 +85,17 @@ body {
     }
 }
 
-.cursor-trail-overlay {
+.cursor-dot {
     position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 1005;
-    opacity: 0;
-    transition: opacity 0.28s ease;
-}
-
-.cursor-trail-overlay.is-active {
-    opacity: 1;
-}
-
-.cursor-trail-overlay.is-hidden {
-    opacity: 0;
-}
-
-.cursor-trail-svg {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    filter: drop-shadow(0 1px 4px rgba(13, 36, 27, 0.35));
-}
-
-.cursor-badge {
-    position: absolute;
     top: 0;
     left: 0;
-    width: clamp(30px, 2.3vw, 40px);
-    height: clamp(30px, 2.3vw, 40px);
+    width: 8px;
+    height: 8px;
+    background-color: var(--accent-sambal);
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.85);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border: 1.5px solid rgba(13, 36, 27, 0.22);
-    box-shadow: 0 8px 20px rgba(13, 36, 27, 0.18);
-    display: grid;
-    place-items: center;
-    overflow: hidden;
-    will-change: transform;
-    transform: translate(-50%, -50%);
-}
-
-.cursor-badge img {
-    width: 78%;
-    height: 78%;
-    object-fit: cover;
-    border-radius: 50%;
-    user-select: none;
     pointer-events: none;
-}
-
-.cursor-badge-0 {
-    width: clamp(38px, 2.9vw, 48px);
-    height: clamp(38px, 2.9vw, 48px);
-    z-index: 10004;
-    border: 2px solid #ffffff;
-}
-
-.cursor-badge-0 img {
-    width: 84%;
-    height: 84%;
-    object-fit: contain;
-}
-
-.cursor-badge-1 { z-index: 10003; }
-.cursor-badge-2 { z-index: 10002; }
-.cursor-badge-3 { z-index: 10001; }
-
-@media (max-width: 767px), (pointer: coarse), (prefers-reduced-motion: reduce) {
-    .cursor-trail-overlay,
-    .cursor-ring {
-        display: none !important;
-    }
+    z-index: 1005;
+    transform: translate(-50%, -50%);
 }
 
 .cursor-ring {
@@ -168,10 +104,10 @@ body {
     left: 0;
     width: 42px;
     height: 42px;
-    border: 1.5px solid rgba(230, 168, 58, 0.85);
+    border: 1.5px solid rgba(230, 168, 58, 0.9);
     border-radius: 50%;
     pointer-events: none;
-    z-index: 10005;
+    z-index: 1004;
     transform: translate(-50%, -50%);
     display: grid;
     place-items: center;
@@ -198,6 +134,13 @@ body {
     height: 58px;
     background-color: rgba(230, 168, 58, 0.22);
     border-color: var(--accent-sambal);
+}
+
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+    .cursor-dot,
+    .cursor-ring {
+        display: none !important;
+    }
 }
 
 /* --- PRELOADER --- */
